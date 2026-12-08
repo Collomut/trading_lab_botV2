@@ -1,0 +1,35 @@
+name: Trading Lab V2 tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      LOKY_MAX_CPU_COUNT: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            paperdesk/requirements.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt -r paperdesk/requirements.txt
+      - name: Run tests
+        run: python -m pytest -o addopts= -q
+      - name: Build the Railway image
+        run: docker build --tag paperdesk:test .
