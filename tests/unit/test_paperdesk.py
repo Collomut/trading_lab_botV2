@@ -94,13 +94,20 @@ def test_web_auth_origin_controls_and_protected_snapshot(tmp_path):
             assert (await client.get("/api/status")).status == 401
             assert (await client.get("/backup")).status == 401
             assert (await client.get("/", allow_redirects=False)).status == 303
+            login_page = await client.get("/login")
+            assert login_page.headers["Referrer-Policy"] == "same-origin"
             assert (await client.post("/login", data={"token": KEY})).status == 403
+            for origin in ("null", "https://example.invalid"):
+                assert (await client.post("/login", data={"token": KEY}, headers={"Origin": origin})).status == 403
             assert (await client.post("/login", data={"token": "bad"}, headers={"Origin": ORIGIN})).status == 401
             login = await client.post("/login", data={"token": KEY}, headers={"Origin": ORIGIN}, allow_redirects=False)
             assert login.status == 303
             assert all(flag in login.headers["Set-Cookie"] for flag in ("HttpOnly", "Secure", "SameSite=Strict"))
             assert (await client.post("/api/control", json={"paused": True}, headers=auth)).status == 403
             authorized = auth | {"Origin": ORIGIN}
+            index = await client.get("/", headers=auth)
+            assert index.headers["Referrer-Policy"] == "same-origin"
+            assert (await client.post("/logout", headers=auth | {"Origin": "null"})).status == 403
             assert (await client.post("/api/control", json={"paused": 1}, headers=authorized)).status == 400
             assert (await client.post("/api/control", json={"paused": True}, headers=authorized)).status == 200
             assert (await (await client.get("/api/status", headers=auth)).json())["account"]["paused"] == 1
