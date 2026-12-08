@@ -1,7 +1,9 @@
 """Hosted paper worker. It reads candles and writes only the local simulated ledger."""
 
 import asyncio
+import hashlib
 import logging
+import tempfile
 import time
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -9,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from aiohttp import ClientError
 
 from paperdesk.ledger import set_signal
+from paperdesk.restore import restore
 from paperdesk.strategy import (
     Bar, HOUR, MAX_POSITIONS, RANGE_SCALE, SYMBOLS, WINDOW, exit_price, features, plan, sell_rate, units,
 )
@@ -144,7 +147,6 @@ class Desk:
 
 
 def offsite_backup(dsn, path, stamp):
-    import hashlib
     import psycopg
 
     target = urlsplit(dsn)
@@ -163,13 +165,20 @@ def offsite_backup(dsn, path, stamp):
             (stamp, hashlib.sha256(payload).hexdigest(), payload))
         connection.execute("""delete from paperdesk.snapshots where created_at <
                            now() - interval '14 days'""")
-        stored = connection.execute("select digest from paperdesk.snapshots where created_at=to_timestamp(%s/1000.0)",
-                                    (stamp,)).fetchone()
+        stored = connection.execute(
+            "select digest,payload from paperdesk.snapshots where created_at=to_timestamp(%s/1000.0)",
+            (stamp,)).fetchone()
         if not stored or stored[0] != hashlib.sha256(payload).hexdigest():
             raise ValueError("Offsite snapshot verification failed")
+    with tempfile.TemporaryDirectory(prefix="paperdesk-restore-") as directory:
+        source = Path(directory) / "snapshot.sqlite3"
+        source.write_bytes(stored[1])
+        restore(source, Path(directory) / "recovered.sqlite3", stored[0])
+    logger.info("Trial2 snapshot restored and integrity verified")
 
 
 async def run_worker(desk, client, backup_dsn):
+    verified_stamp = None
     while True:
         try:
             results = await asyncio.gather(*(read_bars(client, symbol) for symbol in SYMBOLS), return_exceptions=True)
@@ -187,11 +196,12 @@ async def run_worker(desk, client, backup_dsn):
             if not backups["backup_at"] or now - backups["backup_at"] >= BACKUP_INTERVAL:
                 desk.ledger.snapshot(now)
                 backups = desk.ledger.db.execute("select backup_at,offsite_at from account").fetchone()
-            if backup_dsn and backups["offsite_at"] != backups["backup_at"]:
+            if backup_dsn and verified_stamp != backups["backup_at"]:
                 try:
                     await asyncio.to_thread(offsite_backup, backup_dsn, desk.ledger.latest_snapshot(), backups["backup_at"])
                     desk.ledger.db.execute("update account set offsite_at=?, backup_error=null where id=1",
                                            (backups["backup_at"],))
+                    verified_stamp = backups["backup_at"]
                 except Exception as exc:
                     logger.warning("Trial2 backup unavailable (%s)", type(exc).__name__)
                     desk.ledger.db.execute("update account set backup_error='Trial2 backup unavailable' where id=1")

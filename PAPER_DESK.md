@@ -61,7 +61,8 @@ score is no guarantee of a realized gain.
 
 The worker checks local SQLite backup integrity every six hours and retains the
 latest 28 files. Trial2 stores copies for 14 days in paperdesk.snapshots, with a
-SHA-256 constraint and row-level security. The dashboard shows both timestamps
+SHA-256 constraint and row-level security. The worker restores each copy into
+a temporary database on the service and verifies SQLite integrity. The dashboard shows both timestamps
 and any offsite error. Its download route requires authentication.
 
 Download the latest snapshot from the dashboard, or export its payload and
