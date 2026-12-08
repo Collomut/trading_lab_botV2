@@ -10,7 +10,7 @@ from aiohttp import ClientError
 
 from paperdesk.ledger import set_signal
 from paperdesk.strategy import (
-    Bar, HOUR, MAX_POSITIONS, SYMBOLS, WINDOW, exit_price, features, plan, sell_rate, units,
+    Bar, HOUR, MAX_POSITIONS, RANGE_SCALE, SYMBOLS, WINDOW, exit_price, features, plan, sell_rate, units,
 )
 
 logger = logging.getLogger(__name__)
@@ -127,7 +127,7 @@ class Desk:
                     reason = "Position or portfolio limit"
                 else:
                     current = feeds[symbol][lookups[symbol][current_hour]]
-                    price, stop, target, cost, downside = plan(current.open, vector[7])
+                    price, stop, target, cost, downside = plan(current.open, vector[7] * RANGE_SCALE)
                     amount = units(cash, equity, cost, downside)
                     if amount * cost >= 10:
                         db.execute("insert into positions values(?,?,?,?,?,?,?,?,?,?)",

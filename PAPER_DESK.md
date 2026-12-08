@@ -34,7 +34,7 @@ Entry fills use the next candle open as a paper benchmark, only if that candle
 is observed within six minutes. Each side models a 10 bps fee and 5 bps
 slippage. If both barriers are touched in one candle, the stop wins. Stops
 account for gaps and the target is at least 1.5 times the planned net stop
-risk. Position accounting and decision persistence are in one transaction.
+risk. Positions also exit after 72 hours. Position accounting and decision persistence are in one transaction.
 Hourly bars do not model exact intrabar fill time or market depth.
 
 ## Reproduce the research
@@ -50,7 +50,9 @@ python -m pytest -q
 
 The 2021–2024 data fits the model. 2025 selects the score threshold. The training
 and validation ends have a label-horizon purge. Starting in 2026, prices are
-replayed only for evaluation. The deterministic trend baseline uses identical
+replayed only for evaluation. The 72-hour experiment was chosen for forward
+paper trading based on 2025 validation. Both experiments fell short in the
+2026 replay so the comparison needs a fresh forward test. The deterministic trend baseline uses identical
 execution assumptions. The costs stress uses 15 bps in fees and 10 bps in
 slippage each way, plus 5 bps adverse entry. A positive threshold or expected
 score is no guarantee of a realized gain.

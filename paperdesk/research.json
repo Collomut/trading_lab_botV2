@@ -10,209 +10,194 @@
     "DOGEUSDT",
     "LINKUSDT"
   ],
-  "train_examples": 274248,
-  "validation_examples": 69888,
-  "test_examples": 65288,
+  "rule_variant": {
+    "hold": 72,
+    "range_scale": 1.5
+  },
+  "train_examples": 271360,
+  "validation_examples": 69504,
+  "test_examples": 64904,
   "validation": {
-    "trades": 165,
-    "profit_factor": 0.9,
-    "net_pnl": -344.39,
-    "max_drawdown_pct": 10.13,
-    "win_rate_pct": 38.79,
+    "trades": 137,
+    "profit_factor": 1.0782,
+    "net_pnl": 219.31,
+    "max_drawdown_pct": 6.96,
+    "win_rate_pct": 42.34,
     "by_symbol": {
-      "ADAUSDT": 37,
-      "LINKUSDT": 30,
-      "DOGEUSDT": 24,
-      "XRPUSDT": 18,
-      "SOLUSDT": 29,
-      "BNBUSDT": 8,
-      "ETHUSDT": 13,
-      "BTCUSDT": 6
+      "ADAUSDT": 25,
+      "XRPUSDT": 22,
+      "DOGEUSDT": 21,
+      "LINKUSDT": 26,
+      "SOLUSDT": 22,
+      "ETHUSDT": 11,
+      "BNBUSDT": 7,
+      "BTCUSDT": 3
     }
   },
   "holdout": {
-    "trades": 132,
-    "profit_factor": 0.6014,
-    "net_pnl": -1034.23,
-    "max_drawdown_pct": 10.37,
-    "win_rate_pct": 29.55,
+    "trades": 87,
+    "profit_factor": 0.7852,
+    "net_pnl": -409.36,
+    "max_drawdown_pct": 6.01,
+    "win_rate_pct": 36.78,
     "by_symbol": {
-      "DOGEUSDT": 19,
-      "XRPUSDT": 21,
-      "BTCUSDT": 15,
-      "ETHUSDT": 9,
-      "LINKUSDT": 14,
-      "ADAUSDT": 30,
-      "SOLUSDT": 16,
-      "BNBUSDT": 8
+      "DOGEUSDT": 16,
+      "ADAUSDT": 20,
+      "SOLUSDT": 8,
+      "ETHUSDT": 13,
+      "BTCUSDT": 6,
+      "XRPUSDT": 12,
+      "BNBUSDT": 5,
+      "LINKUSDT": 7
     }
   },
   "stress": {
-    "trades": 80,
-    "profit_factor": 0.4334,
-    "net_pnl": -1003.22,
-    "max_drawdown_pct": 10.03,
-    "win_rate_pct": 23.75,
+    "trades": 83,
+    "profit_factor": 0.6634,
+    "net_pnl": -644.89,
+    "max_drawdown_pct": 7.98,
+    "win_rate_pct": 30.12,
     "by_symbol": {
-      "DOGEUSDT": 15,
-      "XRPUSDT": 14,
-      "BTCUSDT": 10,
-      "ETHUSDT": 6,
-      "LINKUSDT": 6,
-      "ADAUSDT": 14,
-      "SOLUSDT": 9,
-      "BNBUSDT": 6
+      "DOGEUSDT": 14,
+      "ADAUSDT": 20,
+      "SOLUSDT": 8,
+      "ETHUSDT": 11,
+      "BTCUSDT": 6,
+      "XRPUSDT": 11,
+      "BNBUSDT": 5,
+      "LINKUSDT": 8
     }
   },
   "baseline": {
-    "trades": 127,
-    "profit_factor": 0.6019,
-    "net_pnl": -780.28,
-    "max_drawdown_pct": 10.26,
-    "win_rate_pct": 31.5,
+    "trades": 62,
+    "profit_factor": 0.3741,
+    "net_pnl": -850.48,
+    "max_drawdown_pct": 10.09,
+    "win_rate_pct": 24.19,
     "by_symbol": {
-      "BNBUSDT": 25,
-      "ETHUSDT": 14,
-      "ADAUSDT": 30,
-      "BTCUSDT": 22,
-      "DOGEUSDT": 12,
-      "LINKUSDT": 4,
-      "SOLUSDT": 14,
-      "XRPUSDT": 6
+      "BNBUSDT": 14,
+      "ETHUSDT": 7,
+      "BTCUSDT": 11,
+      "ADAUSDT": 13,
+      "DOGEUSDT": 6,
+      "XRPUSDT": 4,
+      "SOLUSDT": 6,
+      "LINKUSDT": 1
     }
   },
-  "holdout_through": "2026-12-07T00:00:00+00:00",
+  "holdout_through": "2026-12-05T00:00:00+00:00",
   "monthly_independent": {
     "2026-01": {
-      "trades": 7,
-      "profit_factor": 0.0,
-      "net_pnl": -177.6,
-      "max_drawdown_pct": 1.81,
-      "win_rate_pct": 0.0,
+      "trades": 5,
+      "profit_factor": 1.5358,
+      "net_pnl": 37.79,
+      "max_drawdown_pct": 0.86,
+      "win_rate_pct": 60.0,
       "by_symbol": {
-        "DOGEUSDT": 1,
-        "XRPUSDT": 2,
-        "BTCUSDT": 1,
-        "ETHUSDT": 1,
-        "LINKUSDT": 1,
-        "ADAUSDT": 1
+        "DOGEUSDT": 2,
+        "ADAUSDT": 2,
+        "SOLUSDT": 1
       }
     },
     "2026-02": {
-      "trades": 40,
-      "profit_factor": 0.806,
-      "net_pnl": -162.98,
-      "max_drawdown_pct": 3.02,
-      "win_rate_pct": 37.5,
+      "trades": 26,
+      "profit_factor": 0.6652,
+      "net_pnl": -211.2,
+      "max_drawdown_pct": 3.71,
+      "win_rate_pct": 30.77,
       "by_symbol": {
-        "LINKUSDT": 2,
-        "XRPUSDT": 8,
-        "SOLUSDT": 7,
-        "ETHUSDT": 4,
+        "ADAUSDT": 3,
+        "ETHUSDT": 3,
+        "BTCUSDT": 3,
         "DOGEUSDT": 8,
-        "BTCUSDT": 4,
-        "ADAUSDT": 6,
-        "BNBUSDT": 1
+        "XRPUSDT": 4,
+        "BNBUSDT": 2,
+        "SOLUSDT": 2,
+        "LINKUSDT": 1
       }
     },
     "2026-03": {
-      "trades": 16,
-      "profit_factor": 0.2716,
-      "net_pnl": -247.05,
-      "max_drawdown_pct": 2.62,
-      "win_rate_pct": 25.0,
+      "trades": 11,
+      "profit_factor": 0.8506,
+      "net_pnl": -36.76,
+      "max_drawdown_pct": 1.33,
+      "win_rate_pct": 36.36,
       "by_symbol": {
-        "ADAUSDT": 4,
-        "XRPUSDT": 3,
-        "LINKUSDT": 2,
-        "BTCUSDT": 2,
-        "DOGEUSDT": 1,
+        "XRPUSDT": 1,
         "SOLUSDT": 1,
-        "BNBUSDT": 2,
-        "ETHUSDT": 1
+        "DOGEUSDT": 3,
+        "ADAUSDT": 2,
+        "LINKUSDT": 1,
+        "ETHUSDT": 3
       }
     },
     "2026-04": {
-      "trades": 8,
-      "profit_factor": 0.2532,
-      "net_pnl": -99.99,
-      "max_drawdown_pct": 1.22,
-      "win_rate_pct": 12.5,
+      "trades": 3,
+      "profit_factor": 2.6623,
+      "net_pnl": 58.18,
+      "max_drawdown_pct": 0.35,
+      "win_rate_pct": 66.67,
       "by_symbol": {
-        "XRPUSDT": 1,
-        "DOGEUSDT": 3,
-        "LINKUSDT": 1,
-        "BNBUSDT": 1,
-        "ADAUSDT": 1,
-        "BTCUSDT": 1
+        "ADAUSDT": 2,
+        "LINKUSDT": 1
       }
     },
     "2026-05": {
-      "trades": 3,
-      "profit_factor": 1.1608,
-      "net_pnl": 6.47,
-      "max_drawdown_pct": 0.58,
-      "win_rate_pct": 33.33,
-      "by_symbol": {
-        "BNBUSDT": 1,
-        "ADAUSDT": 1,
-        "DOGEUSDT": 1
-      }
+      "trades": 0,
+      "profit_factor": null,
+      "net_pnl": 0,
+      "max_drawdown_pct": 0.0,
+      "win_rate_pct": null,
+      "by_symbol": {}
     },
     "2026-06": {
-      "trades": 17,
-      "profit_factor": 0.6013,
-      "net_pnl": -152.2,
-      "max_drawdown_pct": 2.02,
-      "win_rate_pct": 29.41,
+      "trades": 6,
+      "profit_factor": 0.7451,
+      "net_pnl": -35.51,
+      "max_drawdown_pct": 1.51,
+      "win_rate_pct": 33.33,
       "by_symbol": {
-        "BTCUSDT": 3,
-        "BNBUSDT": 1,
-        "SOLUSDT": 3,
-        "XRPUSDT": 2,
-        "ADAUSDT": 6,
-        "LINKUSDT": 2
+        "BNBUSDT": 2,
+        "ETHUSDT": 1,
+        "ADAUSDT": 2,
+        "SOLUSDT": 1
       }
     },
     "2026-07": {
       "trades": 4,
-      "profit_factor": 0.0,
-      "net_pnl": -111.86,
-      "max_drawdown_pct": 1.12,
-      "win_rate_pct": 0.0,
+      "profit_factor": 0.4991,
+      "net_pnl": -52.68,
+      "max_drawdown_pct": 1.05,
+      "win_rate_pct": 25.0,
       "by_symbol": {
-        "ADAUSDT": 3,
-        "LINKUSDT": 1
+        "ADAUSDT": 4
       }
     },
     "2026-08": {
-      "trades": 11,
-      "profit_factor": 1.2379,
-      "net_pnl": 45.47,
-      "max_drawdown_pct": 1.11,
-      "win_rate_pct": 45.45,
+      "trades": 13,
+      "profit_factor": 1.6895,
+      "net_pnl": 147.54,
+      "max_drawdown_pct": 1.24,
+      "win_rate_pct": 53.85,
       "by_symbol": {
-        "ETHUSDT": 1,
-        "BNBUSDT": 1,
-        "XRPUSDT": 2,
+        "XRPUSDT": 3,
+        "ETHUSDT": 5,
         "SOLUSDT": 1,
-        "LINKUSDT": 1,
         "BTCUSDT": 1,
-        "ADAUSDT": 3,
-        "DOGEUSDT": 1
+        "DOGEUSDT": 2,
+        "ADAUSDT": 1
       }
     },
     "2026-09": {
-      "trades": 8,
-      "profit_factor": 4.0202,
-      "net_pnl": 168.61,
-      "max_drawdown_pct": 0.76,
-      "win_rate_pct": 75.0,
+      "trades": 5,
+      "profit_factor": 4.5039,
+      "net_pnl": 122.82,
+      "max_drawdown_pct": 0.78,
+      "win_rate_pct": 80.0,
       "by_symbol": {
+        "ADAUSDT": 1,
+        "XRPUSDT": 1,
         "LINKUSDT": 2,
-        "ETHUSDT": 1,
-        "ADAUSDT": 2,
-        "XRPUSDT": 2,
         "DOGEUSDT": 1
       }
     },
@@ -225,40 +210,36 @@
       "by_symbol": {}
     },
     "2026-11": {
-      "trades": 17,
-      "profit_factor": 0.2646,
-      "net_pnl": -285.11,
-      "max_drawdown_pct": 3.47,
-      "win_rate_pct": 11.76,
+      "trades": 7,
+      "profit_factor": 0.0336,
+      "net_pnl": -195.71,
+      "max_drawdown_pct": 2.03,
+      "win_rate_pct": 14.29,
       "by_symbol": {
-        "ADAUSDT": 2,
-        "DOGEUSDT": 3,
-        "BTCUSDT": 3,
-        "BNBUSDT": 1,
-        "SOLUSDT": 4,
         "XRPUSDT": 2,
-        "LINKUSDT": 1,
-        "ETHUSDT": 1
+        "BTCUSDT": 1,
+        "SOLUSDT": 2,
+        "ADAUSDT": 1,
+        "LINKUSDT": 1
       }
     },
     "2026-12": {
-      "trades": 14,
-      "profit_factor": 0.5909,
-      "net_pnl": -141.42,
-      "max_drawdown_pct": 3.11,
-      "win_rate_pct": 28.57,
+      "trades": 7,
+      "profit_factor": 0.0,
+      "net_pnl": -242.91,
+      "max_drawdown_pct": 2.43,
+      "win_rate_pct": 0.0,
       "by_symbol": {
-        "ADAUSDT": 3,
-        "LINKUSDT": 2,
-        "BTCUSDT": 3,
-        "DOGEUSDT": 2,
-        "XRPUSDT": 2,
-        "SOLUSDT": 1,
-        "BNBUSDT": 1
+        "BTCUSDT": 1,
+        "BNBUSDT": 1,
+        "XRPUSDT": 1,
+        "ADAUSDT": 2,
+        "LINKUSDT": 1,
+        "ETHUSDT": 1
       }
     }
   },
-  "threshold": 0.001,
+  "threshold": 0.0025,
   "financial_gate_passed": false,
   "fee_per_side_bps": 10.0,
   "slippage_per_side_bps": 5.0

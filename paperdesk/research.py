@@ -12,7 +12,7 @@ from threadpoolctl import threadpool_limits
 
 from paperdesk.model import Model
 from paperdesk.strategy import (
-    Bar, FEE, FEATURES, HOLD, HOUR, MAX_POSITIONS, SLIPPAGE, START_CASH, SYMBOLS, WINDOW,
+    Bar, FEE, FEATURES, HOLD, HOUR, MAX_POSITIONS, RANGE_SCALE, SLIPPAGE, START_CASH, SYMBOLS, WINDOW,
     exit_price, features, plan, sell_rate, units,
 )
 
@@ -32,7 +32,7 @@ def dataset(data):
     return series
 
 
-def examples(series, hold=HOLD, range_scale=1.0):
+def examples(series, hold=HOLD, range_scale=RANGE_SCALE):
     btc = series["BTCUSDT"]
     mapping = {bar.time: i for i, bar in enumerate(btc)}
     examples = []
@@ -57,7 +57,7 @@ def examples(series, hold=HOLD, range_scale=1.0):
 
 
 def replay(rows, scores, series, threshold, fee=FEE, slippage=SLIPPAGE, delay=0, baseline=False,
-           hold=HOLD, range_scale=1.0):
+           hold=HOLD, range_scale=RANGE_SCALE):
     # Replay the same closed-candle exits and portfolio limits used by the worker.
     cash, peak, drawdown = START_CASH, START_CASH, 0.0
     profits, live, counts = [], {}, {}
@@ -118,7 +118,7 @@ def main():
     cli.add_argument("data", type=Path)
     cli.add_argument("--out", type=Path, default=Path(__file__).parent)
     cli.add_argument("--hold", type=int, choices=(24, 48, 72), default=HOLD)
-    cli.add_argument("--range-scale", type=float, choices=(1.0, 1.5), default=1.0)
+    cli.add_argument("--range-scale", type=float, choices=(1.0, 1.5), default=RANGE_SCALE)
     args = cli.parse_args()
     series = dataset(args.data)
     rows = examples(series, args.hold, args.range_scale)
@@ -153,8 +153,8 @@ def main():
               [int(node["feature_idx"]), float(node["num_threshold"]), int(node["left"]), int(node["right"]), 0]
               for node in stage[0].nodes] for stage in estimator._predictors]
     document = {"format": 1, "features": list(FEATURES), "baseline": float(estimator._baseline_prediction[0, 0]),
-                "trees": trees, "threshold": threshold, "label": "Spot outcome model v1",
-                "trained_through": "2024-12-30 UTC"}
+                "trees": trees, "threshold": threshold, "label": f"Spot outcome model · {args.hold}h",
+                "trained_through": datetime.fromtimestamp(int(times[train][-1])/1000, timezone.utc).isoformat()}
     gate = (choices[threshold]["trades"] >= 100 and choices[threshold]["net_pnl"] > 0
             and result["trades"] >= 100 and (result["profit_factor"] or 0) >= 1.10
             and result["net_pnl"] > 0 and stressed["net_pnl"] > 0 and result["max_drawdown_pct"] <= 10)
