@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading Lab V2 · Paper Desk</title>
+<link rel="stylesheet" href="/style.css"><script src="/desk.js" defer></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="/">Trading Lab <b>V2</b></a><span id="feed" class="feed">Connecting</span>
+<form method="post" action="/logout"><button class="quiet">Sign out</button></form></header>
+<main>
+<section class="heading"><div><p class="category">Spot crypto · Simulated portfolio</p><h1>Paper desk</h1><p id="intro">Waiting for the first worker update.</p></div><button id="entries" disabled>Pause entries</button></section>
+<p id="message" role="status" hidden></p>
+<section class="summary" aria-label="Portfolio metrics">
+<article><h2>Portfolio value</h2><strong id="equity">—</strong><small>USDT · includes open positions</small></article>
+<article><h2>Realized P&amp;L</h2><strong id="pnl">—</strong><small>After simulated fees and slippage</small></article>
+<article><h2>Closed trades</h2><strong id="closed">—</strong><small id="winrate">—</small></article>
+<article><h2>Profit factor</h2><strong id="factor">—</strong><small>Gross wins ÷ gross losses</small></article>
+</section>
+<div class="split">
+<section class="panel"><h2>Realized balance</h2><p>Starting balance plus gains and losses from closed trades.</p>
+<canvas id="curve" height="180" role="img" aria-label="Realized portfolio balance over time"></canvas>
+<p id="curveNote" class="subtle">Waiting for trade history.</p></section>
+<section class="panel"><h2>Strategy evaluation</h2><p id="evaluation">Loading historical results.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Test</th><th scope="col">Trades</th><th scope="col">Net P&amp;L</th><th scope="col">PF</th></tr></thead>
+<tbody id="research"><tr><td colspan="4">Loading</td></tr></tbody></table></div><p id="tested" class="subtle"></p></section>
+</div>
+<section class="panel"><div class="panel-head"><div><h2>Model decisions</h2><p>Expected move after costs, ranked from the latest closed hourly candle.</p></div><time id="candle"></time></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Market</th><th scope="col">Candle close</th><th scope="col">Model score</th><th scope="col">24h change</th><th scope="col">Decision</th></tr></thead>
+<tbody id="signals"><tr><td colspan="5">Waiting for current market data</td></tr></tbody></table></div></section>
+<div class="split">
+<section class="panel"><h2>Open positions</h2><p>Stop and target prices in USDT.</p><div class="table-wrap"><table>
+<thead><tr><th scope="col">Market</th><th scope="col">Entry</th><th scope="col">Stop</th><th scope="col">Target</th></tr></thead>
+<tbody id="positions"><tr><td colspan="4">No positions</td></tr></tbody></table></div></section>
+<section class="panel"><h2>Risk and recovery</h2><dl><div><dt>Entry control</dt><dd id="risk">—</dd></div><div><dt>Local snapshot</dt><dd id="local">—</dd></div><div><dt>Trial2 copy</dt><dd id="offsite">—</dd></div></dl>
+<a class="download" href="/backup" id="backup" hidden>Download latest snapshot</a></section>
+</div>
+<section class="panel"><h2>Closed trades</h2><p>Last 40 simulated exits.</p><div class="table-wrap"><table>
+<thead><tr><th scope="col">Market</th><th scope="col">Closed</th><th scope="col">Net P&amp;L</th><th scope="col">Exit reason</th></tr></thead>
+<tbody id="trades"><tr><td colspan="4">No closed trades</td></tr></tbody></table></div></section>
+</main>
+<footer>USDT accounting · UTC timestamps · Binance public spot data</footer>
+</body>
+</html>

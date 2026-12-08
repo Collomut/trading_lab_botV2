@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, "Segoe UI", sans-serif;
+  background: #0d181a;
+  color: #eaf0ea;
+  --ink: #eaf0ea;
+  --muted: #a2b6ad;
+  --line: #2e4543;
+  --panel: #142426;
+  --accent: #beed9b;
+  --bad: #ffac9b;
+  --mono: "Cascadia Mono", "Consolas", monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+button, input { font: inherit; }
+button {
+  cursor: pointer; color: #142414; background: var(--accent); font-weight: 700;
+  border: 1px solid var(--accent); padding: 11px 16px; border-radius: 8px;
+}
+button:disabled { cursor: default; opacity: .5; }
+.quiet { background: transparent; color: var(--ink); border-color: var(--line); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.mast {
+  padding: 16px max(22px, calc((100vw - 1250px) / 2)); min-height: 67px;
+  display: flex; align-items: center; gap: 20px; border-bottom: 1px solid var(--line);
+}
+.brand { text-decoration: none; color: var(--ink); font-weight: 750; letter-spacing: -.02em; }
+.brand b, .good { color: var(--accent); }
+.mast form { margin-left: auto; }
+.feed { color: var(--muted); font-size: .875rem; }
+main { max-width: 1294px; margin: auto; padding: 32px 22px 8px; }
+.heading { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 23px; }
+.category { text-transform: uppercase; font-family: var(--mono); letter-spacing: .09em; font-size: .76rem; color: var(--accent); }
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.05; margin: 8px 0; letter-spacing: -.065em; }
+h2 { font-size: 1.13rem; margin: 0; letter-spacing: -.02em; }
+p { color: var(--muted); margin: 8px 0; line-height: 1.45; }
+#message { padding: 10px 15px; border: 1px solid var(--line); border-radius: 7px; }
+.summary, .split { display: grid; gap: 14px; margin: 14px 0; }
+.summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.summary article, .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.summary h2, small, time, .subtle { font-size: .82rem; color: var(--muted); font-weight: 500; }
+.summary strong { display: block; font-family: var(--mono); font-size: clamp(1.2rem, 2.7vw, 2rem); font-weight: 650; margin: 8px 0; }
+.bad { color: var(--bad); }
+.panel { margin: 14px 0; }
+.split .panel, .login .panel { margin: 0; }
+.panel-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; white-space: nowrap; }
+th:first-child, td:first-child { padding-left: 0; }
+th { font-size: .78rem; color: var(--muted); font-weight: 650; }
+td { font-family: var(--mono); font-size: .87rem; }
+tr:last-child td { border-bottom: 0; }
+canvas { display: block; width: 100%; height: 180px; }
+dl { margin: 12px 0; }
+dl div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.download { display: inline-block; padding: 6px 0; }
+.download[hidden] { display: none; }
+footer { padding: 15px 22px 26px; text-align: center; color: var(--muted); font-size: .84rem; }
+.login main { max-width: 460px; padding-top: 14vh; }
+.login form { display: grid; gap: 12px; margin-top: 18px; }
+input { background: #0d181a; color: var(--ink); border: 1px solid var(--line); border-radius: 7px; padding: 12px; width: 100%; }
+@media (max-width: 790px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } .split { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { main, .mast { padding-left: 14px; padding-right: 14px; } .heading { align-items: start; flex-direction: column; } .summary article, .panel { padding: 13px; } .mast { gap: 10px; } .feed { font-size: .75rem; } }
