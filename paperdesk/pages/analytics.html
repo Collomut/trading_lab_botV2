@@ -1,0 +1,13 @@
+<section class="metrics" aria-label="Performance summary">
+  <div class="card metric"><h2>Realized P&amp;L</h2><strong id="pnl">—</strong></div>
+  <div class="card metric"><h2>Closed trades</h2><strong id="closed">—</strong></div>
+  <div class="card metric"><h2>Win rate</h2><strong id="winrate">—</strong></div>
+  <div class="card metric"><h2>Profit factor</h2><strong id="factor">—</strong></div>
+</section>
+<section class="card"><div class="section-head"><div><h2>Realized balance</h2><p>Starting balance plus net results from closed paper trades.</p></div>
+<label class="field">Range<select id="curve-range"><option value="0">All available points</option><option value="7">7 days</option><option value="30">30 days</option></select></label></div>
+<div class="chart-wrap"><canvas id="curve" role="img" aria-label="Realized paper balance over time"></canvas></div>
+<p id="curve-note" class="muted">Waiting for trade history.</p></section>
+<section class="card"><h2>Performance by market</h2><div class="table-wrap"><table>
+<thead><tr><th scope="col">Market</th><th scope="col">Closed trades</th><th scope="col">Win rate</th><th scope="col">Net P&amp;L</th></tr></thead>
+<tbody id="breakdown"><tr><td colspan="4">Loading performance…</td></tr></tbody></table></div></section>

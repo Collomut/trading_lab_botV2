@@ -1,0 +1,31 @@
+<div class="desk-grid">
+  <section class="card">
+    <div class="section-head"><div><h2 id="market-title">Hourly market candles</h2><p id="market-price">Waiting for market data…</p></div>
+      <label class="field">Market<select id="market-select" disabled></select></label></div>
+    <div class="toolbar">
+      <fieldset><legend class="sr-only">Chart range</legend>
+        <button class="chip" type="button" data-hours="24" aria-pressed="false">24h</button>
+        <button class="chip" type="button" data-hours="72" aria-pressed="true">3 days</button>
+        <button class="chip" type="button" data-hours="168" aria-pressed="false">7 days</button>
+      </fieldset>
+      <fieldset><legend class="sr-only">Chart style</legend>
+        <button class="chip" type="button" data-chart="candles" aria-pressed="true">Candles</button>
+        <button class="chip" type="button" data-chart="line" aria-pressed="false">Line</button>
+      </fieldset>
+    </div>
+    <div class="chart-wrap"><canvas id="market-chart" role="img" aria-label="Hourly market prices"></canvas></div>
+    <p class="muted" id="market-range" role="status">Waiting for closed hourly candles.</p>
+  </section>
+  <aside class="card desk-side">
+    <h2>Model decision</h2><p id="market-decision">Waiting for a model decision.</p>
+    <dl><div><dt>Estimated net return</dt><dd id="market-score">—</dd></div>
+      <div><dt>24h change at decision</dt><dd id="market-change">—</dd></div>
+      <div><dt>Latest completed candle</dt><dd id="candle">—</dd></div>
+      <div><dt>Open paper position</dt><dd id="market-position">—</dd></div></dl>
+    <a href="/strategy">View model rules</a>
+  </aside>
+</div>
+<section class="card"><h2>Latest decisions</h2>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Market</th><th scope="col">Candle close</th><th scope="col">Model score</th><th scope="col">24h change</th><th scope="col">Decision</th></tr></thead>
+    <tbody id="signals"><tr><td colspan="5">Waiting for a completed model cycle.</td></tr></tbody></table></div>
+</section>

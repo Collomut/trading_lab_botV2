@@ -44,6 +44,7 @@ class Desk:
         self.model = model
         self.research = research
         self.market = {}
+        self.completed_candles = {}
 
     def tick(self, feeds, now):
         current_hour = now // HOUR * HOUR
@@ -51,6 +52,10 @@ class Desk:
         usable = {symbol for symbol, lookup in lookups.items()
                   if current_hour in lookup and current_hour - HOUR in lookup}
         self.market = {symbol: feeds[symbol][lookups[symbol][current_hour]].close for symbol in usable}
+        self.completed_candles = {
+            symbol: tuple(bar for bar in feeds[symbol] if bar.time < current_hour)[-168:]
+            for symbol in usable
+        }
         with self.ledger.transaction() as db:
             account = db.execute("select * from account where id=1").fetchone()
             positions = {p["symbol"]: p for p in db.execute("select * from positions")}

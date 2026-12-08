@@ -1,0 +1,13 @@
+<div class="split">
+  <section class="card"><h2>Worker and backups</h2><dl><div><dt>Last worker check</dt><dd id="heartbeat">—</dd></div><div><dt>Railway snapshot</dt><dd id="local">—</dd></div><div><dt>Latest Trial2 copy</dt><dd id="offsite">—</dd></div></dl>
+  <a class="button secondary" href="/backup" id="backup" hidden>Download latest snapshot</a></section>
+  <section class="card"><h2>Operator and safety events</h2>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Time (UTC)</th><th scope="col">Event</th></tr></thead>
+    <tbody id="events"><tr><td colspan="2">Loading events…</td></tr></tbody></table></div>
+  </section>
+</div>
+<section class="card"><div class="section-head"><div><h2>Decision log</h2><p>Recent hourly checks, including skipped entries.</p></div>
+    <label class="field">Market<select id="log-filter"><option value="">All markets</option></select></label></div>
+  <div class="table-wrap"><table><thead><tr><th scope="col">Candle close (UTC)</th><th scope="col">Market</th><th scope="col">Price</th><th scope="col">Model score</th><th scope="col">Decision</th></tr></thead>
+    <tbody id="decisions"><tr><td colspan="5">Loading decisions…</td></tr></tbody></table></div>
+</section>

@@ -9,7 +9,7 @@ from aiohttp.test_utils import TestClient, TestServer
 from paperdesk.ledger import Ledger
 from paperdesk.model import Model
 from paperdesk.restore import restore
-from paperdesk.server import Dashboard
+from paperdesk.server import PAGES, Dashboard
 from paperdesk.strategy import Bar, HOUR, SYMBOLS, exit_price, features, plan, sell_rate
 from paperdesk.worker import Desk
 
@@ -113,6 +113,46 @@ def test_web_auth_origin_controls_and_protected_snapshot(tmp_path):
             assert (await (await client.get("/api/status", headers=auth)).json())["account"]["paused"] == 1
             downloaded = await client.get("/backup", headers=auth)
             assert downloaded.status == 200 and (await downloaded.read()).startswith(b"SQLite format 3")
+        ledger.close()
+
+    asyncio.run(asyncio.wait_for(exercise(), timeout=25))
+
+
+def test_navigation_and_market_views_are_authenticated(tmp_path):
+    async def exercise():
+        ledger = Ledger(tmp_path / "paper.sqlite3")
+        desk = Desk(ledger, Model(), {})
+        now = 500 * HOUR
+        desk.tick(market(now), now)
+        dashboard = Dashboard(desk, KEY, ORIGIN, False)
+        auth = {"Authorization": f"Bearer {KEY}"}
+        async with TestClient(TestServer(dashboard.app())) as client:
+            response = await client.get("/trade-desk?symbol=ETHUSDT", allow_redirects=False)
+            assert response.status == 303 and response.headers["Location"].endswith("symbol=ETHUSDT")
+            login_page = await client.get(response.headers["Location"])
+            html = await login_page.text()
+            assert 'name="next" value="/trade-desk"' in html and 'name="symbol" value="ETHUSDT"' in html
+            login = await client.post("/login", data={"token": KEY, "next": "/trade-desk", "symbol": "ETHUSDT"},
+                                      headers={"Origin": ORIGIN}, allow_redirects=False)
+            assert login.headers["Location"] == "/trade-desk?symbol=ETHUSDT"
+            invalid = await client.post("/login", data={"token": KEY, "next": "//example.invalid"},
+                                        headers={"Origin": ORIGIN}, allow_redirects=False)
+            assert invalid.headers["Location"] == "/"
+            for path, (title, _) in PAGES.items():
+                page = await client.get(path, headers=auth)
+                html = await page.text()
+                assert page.status == 200 and f"<h1>{title}</h1>" in html
+                assert html.count('aria-current="page"') == 1
+                assert f'href="{path}" aria-current="page"' in html
+            for endpoint in ("/api/candles?symbol=ETHUSDT", "/api/activity"):
+                assert (await client.get(endpoint)).status == 401
+            candles = await (await client.get("/api/candles?symbol=ETHUSDT", headers=auth)).json()
+            assert candles["symbol"] == "ETHUSDT" and len(candles["bars"]) == 74
+            assert candles["bars"][-1][0] == now - HOUR
+            activity = await (await client.get("/api/activity?symbol=ETHUSDT", headers=auth)).json()
+            assert len(activity["decisions"]) == 1 and activity["decisions"][0]["symbol"] == "ETHUSDT"
+            assert (await client.get("/api/candles?symbol=INVALID", headers=auth)).status == 400
+            assert (await client.get("/api/activity?symbol=INVALID", headers=auth)).status == 400
         ledger.close()
 
     asyncio.run(asyncio.wait_for(exercise(), timeout=25))

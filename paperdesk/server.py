@@ -10,19 +10,35 @@ import secrets
 import time
 from contextlib import suppress
 from pathlib import Path
-from urllib.parse import urlsplit
+from string import Template
+from urllib.parse import urlencode, urlsplit
 
 import aiohttp
 from aiohttp import web
 
 from paperdesk.ledger import Ledger
 from paperdesk.model import Model
-from paperdesk.strategy import FEATURES, HOUR, START_CASH, SYMBOLS, sell_rate
+from paperdesk.strategy import (
+    FEE, FEATURES, HOLD, HOUR, MAX_ALLOCATION, MAX_POSITIONS, RISK_FRACTION, SLIPPAGE, START_CASH, SYMBOLS, sell_rate,
+)
 from paperdesk.worker import Desk, run_worker, timestamp
 
 HERE = Path(__file__).parent
 SESSION = "paperdesk_session"
 TEN_HOURS = 36000
+PAGES = {
+    "/": ("Overview", "overview"),
+    "/trade-desk": ("Trade desk", "trade-desk"),
+    "/positions": ("Positions", "positions"),
+    "/history": ("Trades", "history"),
+    "/analytics": ("Analytics", "analytics"),
+    "/strategy": ("Strategy", "strategy"),
+    "/experiments": ("Experiments", "experiments"),
+    "/logs": ("Logs", "logs"),
+    "/terms": ("Glossary", "terms"),
+}
+ASSETS = {"/style.css", "/desk.js", "/charts.js"}
+PUBLIC = {"/health", "/ready", "/login", *ASSETS}
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; "
                                "base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
@@ -33,6 +49,14 @@ SECURITY_HEADERS = {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Cache-Control": "no-store",
 }
+
+
+def page_target(path, symbol):
+    if isinstance(path, str) and path in PAGES:
+        if path == "/trade-desk" and symbol in SYMBOLS:
+            return path + "?" + urlencode({"symbol": symbol})
+        return path
+    return "/"
 
 
 class Dashboard:
@@ -51,17 +75,29 @@ class Dashboard:
         self.sessions = {}
         self.attempts = []
         self.backup_configured = backup_configured
+        frame = Template((HERE / "desk.html").read_text(encoding="utf-8"))
+        self.sign_in = Template((HERE / "login.html").read_text(encoding="utf-8"))
+        self.pages = {}
+        for path, (title, name) in PAGES.items():
+            links = []
+            for url, (label, _) in PAGES.items():
+                current = ' aria-current="page"' if url == path else ""
+                links.append(f'<a href="{url}"{current}>{label}</a>')
+            content = (HERE / "pages" / f"{name}.html").read_text(encoding="utf-8")
+            self.pages[path] = frame.substitute(title=title, links="".join(links), content=content)
 
     def app(self):
         application = web.Application(middlewares=[self.authorize], client_max_size=4096)
         application.on_response_prepare.append(self.prepare_headers)
         application.add_routes([
-            web.get("/", self.index), web.get("/login", self.login_page), web.post("/login", self.login),
+            web.get("/login", self.login_page), web.post("/login", self.login),
             web.post("/logout", self.logout), web.get("/health", self.health), web.get("/ready", self.ready),
-            web.get("/style.css", self.asset), web.get("/desk.js", self.asset),
             web.get("/api/status", self.status), web.post("/api/control", self.control),
+            web.get("/api/candles", self.candles), web.get("/api/activity", self.activity),
             web.get("/backup", self.backup),
         ])
+        application.add_routes(web.get(path, self.page) for path in PAGES)
+        application.add_routes(web.get(path, self.asset) for path in ASSETS)
         return application
 
     async def prepare_headers(self, request, response):
@@ -73,10 +109,15 @@ class Dashboard:
     async def authorize(self, request, handler):
         if request.method == "POST" and request.headers.get("Origin") != self.origin:
             raise web.HTTPForbidden(text="Request origin could not be verified")
-        public = {"/health", "/ready", "/login", "/style.css", "/desk.js"}
-        if request.path not in public and not self.authenticated(request):
-            if request.path == "/":
-                raise web.HTTPSeeOther("/login")
+        if request.path not in PUBLIC and not self.authenticated(request):
+            if request.path in PAGES:
+                if request.path == "/":
+                    raise web.HTTPSeeOther("/login")
+                params = {"next": request.path}
+                symbol = request.query.get("symbol")
+                if request.path == "/trade-desk" and symbol in SYMBOLS:
+                    params["symbol"] = symbol
+                raise web.HTTPSeeOther("/login?" + urlencode(params))
             raise web.HTTPUnauthorized()
         return await handler(request)
 
@@ -99,13 +140,17 @@ class Dashboard:
     async def asset(self, request):
         return web.FileResponse(HERE / request.path.lstrip("/"))
 
-    async def index(self, request):
-        return web.FileResponse(HERE / "desk.html")
+    async def page(self, request):
+        return web.Response(text=self.pages[request.path], content_type="text/html")
 
     async def login_page(self, request):
+        destination = request.query.get("next")
+        destination = destination if destination in PAGES else "/"
+        symbol = request.query.get("symbol")
+        symbol = symbol if destination == "/trade-desk" and symbol in SYMBOLS else ""
         if self.authenticated(request):
-            raise web.HTTPSeeOther("/")
-        return web.FileResponse(HERE / "login.html")
+            raise web.HTTPSeeOther(page_target(destination, symbol))
+        return web.Response(text=self.sign_in.substitute(destination=destination, symbol=symbol), content_type="text/html")
 
     async def login(self, request):
         now = time.monotonic()
@@ -123,7 +168,7 @@ class Dashboard:
             self.sessions.pop(next(iter(self.sessions)))
         session = secrets.token_urlsafe(32)
         self.sessions[session] = now + TEN_HOURS
-        response = web.HTTPSeeOther("/")
+        response = web.HTTPSeeOther(page_target(form.get("next"), form.get("symbol")))
         response.set_cookie(SESSION, session, max_age=TEN_HOURS, httponly=True,
                             samesite="Strict", secure=self.secure_cookie, path="/")
         raise response
@@ -138,6 +183,9 @@ class Dashboard:
         account = dict(self.db.execute("select * from account").fetchone())
         positions = [dict(r) for r in self.db.execute("select * from positions order by symbol")]
         trades = [dict(r) for r in self.db.execute("select * from trades order by id desc limit 40")]
+        breakdown = [dict(r) for r in self.db.execute(
+            """select symbol,count(*) trades,sum(pnl) pnl,sum(case when pnl>0 then 1 else 0 end) wins
+               from trades group by symbol order by trades desc, symbol""")]
         signals = []
         for row in self.db.execute("select * from signals where bar=? order by score desc, symbol",
                                    (account["last_bar"],)):
@@ -163,7 +211,34 @@ class Dashboard:
             "positions": positions, "trades": trades, "signals": signals,
             "backup_configured": self.backup_configured,
             "research": self.desk.research, "model": self.desk.model.document["label"],
+            "breakdown": breakdown, "markets": SYMBOLS,
+            "policy": {"threshold": self.desk.model.threshold, "hold": HOLD, "positions": MAX_POSITIONS,
+                       "allocation": MAX_ALLOCATION, "risk": RISK_FRACTION, "fee": FEE, "slippage": SLIPPAGE},
         })
+
+    async def candles(self, request):
+        symbol = request.query.get("symbol", "")
+        if symbol not in SYMBOLS:
+            raise web.HTTPBadRequest(text="Unknown market")
+        bars = self.desk.completed_candles.get(symbol, ())
+        return web.json_response({
+            "symbol": symbol,
+            "bars": [[b.time, b.open, b.high, b.low, b.close, b.volume] for b in bars],
+        })
+
+    async def activity(self, request):
+        symbol = request.query.get("symbol", "")
+        if symbol and symbol not in SYMBOLS:
+            raise web.HTTPBadRequest(text="Unknown market")
+        query = "select symbol, bar, mark, score, reason from signals"
+        args = ()
+        if symbol:
+            query += " where symbol=?"
+            args = (symbol,)
+        decisions = self.db.execute(query + " order by bar desc, score desc, symbol limit 96", args)
+        events = self.db.execute("select time,event from events order by id desc limit 40")
+        return web.json_response({"decisions": [dict(row) for row in decisions],
+                                  "events": [dict(row) for row in events]})
 
     async def control(self, request):
         if request.content_type != "application/json":

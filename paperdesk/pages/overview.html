@@ -1,0 +1,21 @@
+<div class="notice"><strong>Practice mode</strong><span>The model uses current market data and a simulated USDT portfolio.</span></div>
+<section class="card controls">
+  <div><h2>Trading controls</h2><p id="risk">Checking entry status…</p><p id="control-message" role="status" hidden></p></div>
+  <button class="button" type="button" id="entries" disabled>Pause entries</button>
+</section>
+<section class="metrics" aria-label="Account summary">
+  <div class="card metric"><h2>Available USDT</h2><strong id="cash">—</strong></div>
+  <div class="card metric"><h2>Tracked account value</h2><strong id="equity">—</strong></div>
+  <div class="card metric"><h2>Realized P&amp;L</h2><strong id="pnl">—</strong><small>After modeled costs</small></div>
+  <div class="card metric"><h2>Open positions</h2><strong id="open-count">—</strong><small><a href="/positions">View positions</a></small></div>
+</section>
+<section class="card">
+  <div class="section-head"><div><p class="eyebrow">Live strategy view</p><h2>What the model sees</h2></div><time id="candle" class="muted"></time></div>
+  <p id="pulse-summary">Waiting for the latest closed hourly candle.</p>
+  <div id="pulse" class="pulse-grid"></div>
+</section>
+<div class="jump-grid">
+  <a class="card jump" href="/trade-desk"><strong>Trade desk</strong><span>Inspect candles and model scores <b aria-hidden="true">→</b></span></a>
+  <a class="card jump" href="/analytics"><strong>Analytics</strong><span>Review recorded paper performance <b aria-hidden="true">→</b></span></a>
+  <a class="card jump" href="/logs"><strong>Decision logs</strong><span>See entries, skips, and safety events <b aria-hidden="true">→</b></span></a>
+</div>

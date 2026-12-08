@@ -1,9 +1,26 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trading Lab V2 · Sign in</title><link rel="stylesheet" href="/style.css"></head>
-<body class="login"><main><section class="panel"><p class="category">Trading Lab V2</p><h1>Paper desk</h1>
-<p>Enter the dashboard access key.</p><form method="post" action="/login">
-<label for="token">Access key</label><input type="password" name="token" id="token" required minlength="32" maxlength="256" autocomplete="current-password">
-<button>Sign in</button></form></section></main></body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in · Trading Lab V2</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/desk.js" defer></script>
+</head>
+<body class="login">
+<header class="site-header"><div class="nav-inner"><a class="brand" href="/">TRADING LAB <span>V2</span></a>
+<button class="button secondary theme-toggle" type="button" id="theme">Dark mode</button></div></header>
+<main class="login-container">
+  <section class="card">
+    <p class="eyebrow">Paper trading</p><h1>Sign in</h1>
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="$destination">
+      <input type="hidden" name="symbol" value="$symbol">
+      <label for="token">Dashboard access key</label>
+      <input id="token" type="password" name="token" required minlength="32" maxlength="256" autocomplete="current-password">
+      <button class="button" type="submit">Sign in</button>
+    </form>
+  </section>
+</main>
+</body>
 </html>

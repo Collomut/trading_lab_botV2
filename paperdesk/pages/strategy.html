@@ -1,0 +1,17 @@
+<div class="split">
+  <section class="card"><p class="eyebrow">Active model</p><h2 id="model">Loading model…</h2>
+    <p>The model estimates net return from price, volume, volatility, and Bitcoin trend features on completed hourly candles.</p>
+    <dl><div><dt>Entry score threshold</dt><dd id="threshold">—</dd></div><div><dt>Maximum holding time</dt><dd id="hold">—</dd></div>
+    <div><dt>Round-trip modeled costs</dt><dd id="costs">—</dd></div></dl>
+    <a href="/experiments">Review the historical evaluation</a>
+  </section>
+  <section class="card"><h2>Risk controls</h2><p id="risk">Checking entry status…</p>
+    <dl><div><dt>Maximum allocation per position</dt><dd id="allocation">—</dd></div>
+    <div><dt>Planned risk per entry</dt><dd id="risk-size">—</dd></div>
+    <div><dt>Maximum open positions</dt><dd id="position-limit">—</dd></div>
+    <div><dt>Daily loss entry limit</dt><dd>2%</dd></div>
+    <div><dt>Portfolio drawdown lock</dt><dd>10% from peak</dd></div></dl>
+    <a href="/">Open trading controls</a>
+  </section>
+</div>
+<section class="card"><h2>How entries and exits work</h2><p>The worker ranks eligible signals and simulates an entry at the next hourly candle’s open if observed within six minutes. Existing positions use a stop, target, or time exit. When a candle touches both stop and target, the simulation applies the stop.</p></section>
